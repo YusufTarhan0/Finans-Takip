@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finans Takip | Döviz & Altın</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h1>Finans Takip</h1>
+            <p class="subtitle">Gerçek zamanlı döviz kurları, altın fiyatları ve borsa takibi</p>
+        </header>
+        
+        <section class="converter-card">
+            <h2 class="card-title"><i class="fas fa-exchange-alt"></i> Para Birimi Dönüştürücü</h2>
+            <div class="converter-form">
+                <div class="input-group">
+                    <label for="amount">Miktar</label>
+                    <input type="number" id="amount" value="1" min="0" step="0.01">
+                </div>
+                
+                <div class="input-group">
+                    <label for="from-currency">Kaynak Para Birimi</label>
+                    <select id="from-currency">
+                        <option value="TRY">Türk Lirası (TRY)</option>
+                        <option value="USD">Amerikan Doları (USD)</option>
+                        <option value="EUR">Euro (EUR)</option>
+                        <option value="GBP">İngiliz Sterlini (GBP)</option>
+                        <option value="JPY">Japon Yeni (JPY)</option>
+                        <option value="CHF">İsviçre Frangı (CHF)</option>
+                        <option value="CAD">Kanada Doları (CAD)</option>
+                        <option value="AUD">Avustralya Doları (AUD)</option>
+                    </select>
+                </div>
+                
+                <button class="swap-btn" id="swap-btn">
+                    <i class="fas fa-sort"></i>
+                </button>
+                
+                <div class="input-group">
+                    <label for="to-currency">Hedef Para Birimi</label>
+                    <select id="to-currency">
+                        <option value="USD">Amerikan Doları (USD)</option>
+                        <option value="TRY">Türk Lirası (TRY)</option>
+                        <option value="EUR">Euro (EUR)</option>
+                        <option value="GBP">İngiliz Sterlini (GBP)</option>
+                        <option value="JPY">Japon Yeni (JPY)</option>
+                        <option value="CHF">İsviçre Frangı (CHF)</option>
+                        <option value="CAD">Kanada Doları (CAD)</option>
+                        <option value="AUD">Avustralya Doları (AUD)</option>
+                    </select>
+                </div>
+                
+                <button class="convert-btn" id="convert-btn">
+                    <i class="fas fa-calculator"></i> Dönüştür
+                </button>
+            </div>
+            
+            <div class="result" id="result"></div>
+            <div class="api-status">
+                <div class="status-dot" id="api-status-dot"></div>
+                <span id="api-status-text"></span>
+            </div>
+        </section>
+        
+        <section class="charts-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title" id="current-chart-title">USD/TRY Kuru</h3>
+                    <div class="chart-nav">
+                        <div class="nav-btn" id="prev-chart">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="nav-btn" id="next-chart">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="financial-chart"></canvas>
+                </div>
+                <div class="market-status">
+                    <div class="status-item">
+                        <span>Son Değer:</span>
+                        <span id="current-value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Değişim:</span>
+                        <span id="market-change">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Güncelleme:</span>
+                        <span id="last-update">-</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Anlık Döviz Kurları</h3>
+                    <button class="nav-btn" id="refresh-rates">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="chart-container">
+                    <div class="rates-container" id="rates-list">
+                        <div class="loader">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="converter-card">
+            <h2 class="card-title"><i class="fas fa-coins"></i> Altın Fiyatları (TL)</h2>
+            <div class="gold-section" id="gold-prices">
+                <div class="loader">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
